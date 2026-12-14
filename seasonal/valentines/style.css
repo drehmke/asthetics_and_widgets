@@ -1,0 +1,115 @@
+:root {
+  --bulb-width: 12px;
+  --bulb-height: 28px;
+  --bulb-spacing: 40px;
+  --wire-color: #222222;
+  --color-1: #ffc0cb; /* pink */
+  --color-2: #ff69bf; /* hot pink */
+  --color-3: #ffb6ca; /* light pink */
+  --color-4: #ff1493; /* deep pink */
+}
+
+body {
+  margin: 0;
+  background: transparent; /* Transparent background for easy overlaying */
+  overflow-x: hidden;
+}
+
+.lightrope {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  position: fixed;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  z-index: 9999;
+  pointer-events: none; /* Allows clicks to pass through the lights */
+}
+
+.lightrope li {
+  position: relative;
+  display: inline-block;
+  list-style: none;
+  width: var(--bulb-width);
+  height: var(--bulb-height);
+  border-radius: 50%;
+  margin: 20px calc(var(--bulb-spacing) / 2);
+  background: var(--color-1);
+  box-shadow: 0 5px 24px 3px var(--color-1);
+  animation: flash-1 2s infinite both;
+}
+
+/* Bulb Socket */
+.lightrope li::before {
+  content: "";
+  position: absolute;
+  background: var(--wire-color);
+  width: 10px;
+  height: 9px;
+  border-radius: 3px;
+  top: -4px;
+  left: 1px;
+}
+
+/* Draping Wire */
+.lightrope li::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 9px;
+  width: calc(var(--bulb-spacing) + 12px);
+  height: 18px;
+  border-bottom: solid var(--wire-color) 2px;
+  border-radius: 50%;
+}
+
+/* Hide trailing wire on the final bulb */
+.lightrope li:last-child::after {
+  content: none;
+}
+
+/* Alternate Colors & Timings */
+.lightrope li:nth-child(2n+1) {
+  background: var(--color-2);
+  box-shadow: 0 5px 24px 3px var(--color-2);
+  animation-name: flash-2;
+  animation-duration: 1.4s;
+}
+
+.lightrope li:nth-child(3n+2) {
+  background: var(--color-3);
+  box-shadow: 0 5px 24px 3px var(--color-3);
+  animation-name: flash-3;
+  animation-duration: 1.8s;
+}
+
+.lightrope li:nth-child(4n+3) {
+  background: var(--color-4);
+  box-shadow: 0 5px 24px 3px var(--color-4);
+  animation-name: flash-4;
+  animation-duration: 1.1s;
+}
+
+/* Blinking Animations */
+@keyframes flash-1 {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes flash-2 {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes flash-3 {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes flash-4 {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
