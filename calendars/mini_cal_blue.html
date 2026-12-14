@@ -12,6 +12,7 @@
         --offWhite: #f3f4f6;
         --hoverWhite: #e5e7eb;
         --mutedWhite: #d1d5db;
+        --black: #191919;
         --grey: #1f2937;
         --lightGrey: #9ca3af;
         --highlight: #2563eb;
@@ -20,7 +21,7 @@
         --shadowDark: rgba(0, 0, 0, 0.08);
         --shadowLight: rgba(219, 234, 254, 0.08);
 
-        --bodyBackground: light-dark(var(--offWhite), var(--grey));
+        --bodyBackground: light-dark(var(--offWhite), var(--black));
         --elementBackground: light-dark(var(--grey), var(--offWhite));
         --textColor: light-dark(var(--grey), var(--offWhite));
         --elementColor: light-dark(var(--offWhite), var(--grey));
@@ -46,7 +47,6 @@
       width: 280px;
       background: var(--bodyBackground);
       border-radius: 16px;
-      box-shadow: 0 10px 25px var(--shadow);
       padding: 20px;
       color: var(--textColor);
     }
